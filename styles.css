@@ -1,4 +1,4 @@
-/* Touch Unique Studio â€” site public */
+﻿/* Touch Unique Studio â€” site public */
 /* Palette : rouge signal sur fond clair, texte encre lisible. Animations GPU + reduced-motion. */
 
 :root {
@@ -1194,16 +1194,6 @@ button { cursor: pointer; }
 }
 
 
-.btn-download { background: var(--red); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-block; cursor: pointer; }
-.btn-download:hover { background: var(--red-deep); }
-.download-card { display: flex; align-items: center; gap: 12px; padding: 16px; text-decoration: none; color: var(--text); transition: transform .25s var(--ease), border-color .25s; cursor: pointer; }
-.download-card:hover { transform: translateY(-3px); border-color: var(--red); }
-.download-icon { font-size: 1.4rem; color: var(--red); }
-.download-name { flex: 1; font-weight: 700; text-transform: capitalize; }
-.download-action { color: var(--blue-light); font-weight: 700; font-size: .85rem; }
-.downloads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-
-/* Touch Unique Market - download cards */
 .btn-download { background: var(--red); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-block; cursor: pointer; }
 .btn-download:hover { background: var(--red-deep); }
 .download-card { display: flex; align-items: center; gap: 12px; padding: 16px; text-decoration: none; color: var(--text); transition: transform .25s var(--ease), border-color .25s; cursor: pointer; }
