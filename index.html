@@ -1,14 +1,542 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Touch Unique Market</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#fff8f6;color:#1c1013;} .loader{text-align:center;} .spinner{width:40px;height:40px;border:4px solid #ffe8e4;border-top-color:#d4142f;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px;} @keyframes spin{to{transform:rotate(360deg)}}</style>
-</head><body><div class="loader"><div class="spinner"></div><p>Chargement...</p></div>
-<script>
-fetch('https://gist.githubusercontent.com/phelobig/3d40511a1e3833e4a006e3fbadff05dc/raw/index.html')
-.then(r=>r.text())
-.then(html=>{
-  document.open(); document.write(html); document.close();
-})
-.catch(err=>{
-  document.body.innerHTML='<p style="text-align:center;padding:40px">Erreur de chargement. <a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/phelobig/3d40511a1e3833e4a006e3fbadff05dc/raw/index.html">Cliquez ici</a></p>';
-});
-</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d4142f">
+  <meta name="description" content="Touch Unique Market : 8 extensions d'automatisation pour Photoshop et Premiere Pro, packs promotionnels et formations pratiques. Paiement unique, accès à vie.">
+  <title>Touch Unique Market — Outils & formations pour créateurs</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true"><img src="logo.png" alt=""></span>
+        <span class="brand-text"><b>TOUCH UNIQUE</b><small>MARKET · OUTILS & FORMATIONS</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#produits">Nos 8 Outils</a>
+        <a href="#packs">Packs & Tarifs</a>
+        <a href="#commande">Commander</a>
+        <a href="#formations">Formations</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="#commande">Commander</a>
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="section hero" id="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>STUDIO CRÉATIF · MARKETPLACE</span>
+          <h1>Créez vos affiches et vos vidéos <span class="accent">5× plus vite</span> dans Photoshop et Premiere Pro.</h1>
+          <p class="hero-sub">8 extensions d'automatisation, 3 packs promotionnels et 6 formations pratiques pour les créateurs visuels francophones. Paiement unique, accès à vie, support WhatsApp.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#produits">Voir les 8 outils ↓</a>
+            <a class="btn btn-ghost" href="#packs">🎁 Voir les packs</a>
+            <a class="btn btn-ghost" href="#formations">🎓 Nos formations</a>
+          </div>
+          <ul class="hero-micro">
+            <li>Devis gratuit</li><li>Réponse sous 24 h</li><li>Paiement simple</li><li>Français</li>
+          </ul>
+          <div class="hero-proof">
+            <div><b>8</b><span>Outils Photoshop & Premiere Pro</span></div>
+            <div><b>3</b><span>Packs promotionnels</span></div>
+            <div><b>6</b><span>Formations pratiques</span></div>
+            <div><b>2</b><span>Postes par licence</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO POPUP -->
+    <div class="promo-popup" id="promoPopup" role="dialog" aria-modal="true" aria-label="Offre promotionnelle" hidden>
+      <div class="promo-popup-card">
+        <button class="promo-popup-close" id="promoPopupClose" aria-label="Fermer le pop-up">×</button>
+        <div class="promo-popup-nav">
+          <button class="promo-popup-prev" id="promoPopupPrev" aria-label="Offre précédente">❮</button>
+          <button class="promo-popup-next" id="promoPopupNext" aria-label="Offre suivante">❯</button>
+        </div>
+        <div class="promo-slide active" data-product="mega-bundle">
+          <p class="promo-badge">👑 LE PLUS CHOISI • 8 EN 1</p>
+          <h3>Méga Bundle (Les 8 Outils)</h3>
+          <p class="promo-price-old">111 800 F</p>
+          <p class="promo-price">49 900 FCFA</p>
+          <p>Les 2 packs réunis : 4 outils Photoshop + 4 outils Premiere Pro avec accès à vie. Économie de 61 900 F (-55 %).</p>
+          <button class="btn btn-primary btn-block show-mega-bundle-chariow">👑 Commander le Méga Bundle — 49 900 FCFA</button>
+          <a class="btn btn-ghost btn-block" href="#packs">Comparer les 3 packs ↓</a>
+        </div>
+        <div class="promo-slide" data-product="bundle-elite-design">
+          <p class="promo-badge">Ps • PHOTOSHOP</p>
+          <h3>Pack Design 4-en-1</h3>
+          <p class="promo-price-old">59 600 F</p>
+          <p class="promo-price">29 900 FCFA</p>
+          <p>Les 4 outils indispensables pour graphistes et photographes. Économie de 29 700 F (-50 %).</p>
+          <button class="btn btn-primary btn-block show-bundle-chariow">Choisir le Pack Design — 29 900 FCFA</button>
+        </div>
+        <div class="promo-slide" data-product="bundle-elite-video">
+          <p class="promo-badge">Pr • PREMIERE PRO</p>
+          <h3>Pack Vidéo 4-en-1</h3>
+          <p class="promo-price-old">59 600 F</p>
+          <p class="promo-price">29 900 FCFA</p>
+          <p>Les 4 extensions pour monter, titrer, étalonner et dynamiser vos vidéos. Économie de 29 700 F (-50 %).</p>
+          <button class="btn btn-primary btn-block show-bundle-video-chariow">Choisir le Pack Vidéo — 29 900 FCFA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUITS -->
+    <section class="section" id="produits">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">NOS 8 EXTENSIONS D'AUTOMATISATION</span>
+          <h2>Nos 8 extensions d'automatisation</h2>
+          <p>Cliquez sur « ▶ Voir les détails » pour découvrir l'outil et ses fonctionnalités sans quitter la page.</p>
+        </div>
+        <div class="cat-tabs" role="tablist">
+          <button class="cat-tab-btn active" data-category="all" type="button">Tous les outils <span>8</span></button>
+          <button class="cat-tab-btn" data-category="photoshop" type="button">Ps<br><small>Adobe Photoshop</small> <span>4</span></button>
+          <button class="cat-tab-btn" data-category="premiere" type="button">Pr<br><small>Adobe Premiere Pro</small> <span>4</span></button>
+        </div>
+
+        <div class="products-grid">
+          <!-- Affiche Minute -->
+          <article class="product-card glass-card" data-product-key="affiche-minute" data-price="14 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Affiche Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag ps-tag">Ps • Photoshop</span>
+              <h3>Affiche Minute</h3>
+              <p class="product-short">Ajoutez textes 3D, ombres réalistes et effets de lumière sur vos affiches en 1 clic.</p>
+              <p class="product-price">14 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="affiche-minute"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Flyer Studio -->
+          <article class="product-card glass-card" data-product-key="flyer-studio" data-price="14 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Flyer Studio" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag ps-tag">Ps • Photoshop</span>
+              <h3>Flyer Studio</h3>
+              <p class="product-short">Votre affiche et son mockup 3D prêts en quelques secondes au lieu de 45 minutes.</p>
+              <p class="product-price">14 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="flyer-studio"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Retouche Minute -->
+          <article class="product-card glass-card" data-product-key="retouche-minute" data-price="9 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Retouche Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag ps-tag">Ps • Photoshop</span>
+              <h3>Retouche Minute</h3>
+              <p class="product-short">Lissez la peau et sublimez vos portraits photo en 3 secondes, sans effet plastique.</p>
+              <p class="product-price">9 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="retouche-minute"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Design Tracker -->
+          <article class="product-card glass-card" data-product-key="design-tracker" data-price="12 500 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Design Tracker" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag ps-tag">Ps • Photoshop</span>
+              <h3>Design Tracker</h3>
+              <p class="product-short">Créez vos devis, factures PDF et suivez les acomptes de vos clients en 10 secondes.</p>
+              <p class="product-price">12 500 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="design-tracker"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Montage Minute -->
+          <article class="product-card glass-card" data-product-key="montage-minute" data-price="9 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Montage Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag pr-tag">Pr • Premiere Pro</span>
+              <h3>Montage Minute</h3>
+              <p class="product-short">Coupez automatiquement tous les silences d'une vidéo de 15 minutes en 3 secondes.</p>
+              <p class="product-price">9 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="montage-minute"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Titre Minute -->
+          <article class="product-card glass-card" data-product-key="titre-minute" data-price="9 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Titre Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag pr-tag">Pr • Premiere Pro</span>
+              <h3>Titre Minute</h3>
+              <p class="product-short">Ajoutez des titres et bandeaux animés prêts à l'emploi sur vos vidéos en 1 clic.</p>
+              <p class="product-price">9 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="titre-minute"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Étalonnage Minute -->
+          <article class="product-card glass-card" data-product-key="etalonnage-minute" data-price="9 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Étalonnage Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag pr-tag">Pr • Premiere Pro</span>
+              <h3>Étalonnage Minute</h3>
+              <p class="product-short">Donnez un rendu couleur cinéma à vos vidéos en 1 clic (+30 styles inclus).</p>
+              <p class="product-price">9 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="etalonnage-minute"></div>
+              </div>
+            </div>
+          </article>
+          <!-- Effets Minute -->
+          <article class="product-card glass-card" data-product-key="effets-minute" data-price="9 900 FCFA">
+            <div class="product-thumb"><img src="logo.png" alt="Effets Minute" loading="lazy"></div>
+            <div class="product-body">
+              <span class="pack-col-tag pr-tag">Pr • Premiere Pro</span>
+              <h3>Effets Minute</h3>
+              <p class="product-short">Dynamisez vos vidéos avec +150 transitions, zooms et bruitages (SFX) en 1 clic.</p>
+              <p class="product-price">9 900 FCFA</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
+              <button type="button" class="btn-buy show-chariow">Acheter</button>
+              <div class="chariow-container" style="display:none;">
+                <button class="btn-back-chariow-product" type="button">← Retour</button>
+                <div class="chariow-widget-slot" data-product-key="effets-minute"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKS -->
+    <section class="section" id="packs">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">💰 ÉCONOMISEZ JUSQU'À 61 900 FCFA</span>
+          <h2>Choisissez votre Pack d'Outils</h2>
+          <p>Prenez vos outils par pack pour diviser le prix par deux. Paiement unique, accès à vie et mises à jour incluses.</p>
+        </div>
+        <div class="packs-grid" id="packsComparisonGrid">
+          <div class="pack-column">
+            <span class="pack-col-tag ps-tag">Ps • PHOTOSHOP</span>
+            <h3>Pack Design</h3>
+            <p class="pack-sub">Les 4 outils indispensables pour graphistes et photographes</p>
+            <p class="pack-value">Valeur réelle : 59 600 F</p>
+            <p class="pack-price">29 900 FCFA</p>
+            <p class="pack-econ">Économie : 29 700 F (-50 %)</p>
+            <ul class="pack-list">
+              <li>✓ Flyer Studio (14 900 F)</li>
+              <li>✓ Affiche Minute (14 900 F)</li>
+              <li>✓ Retouche Minute (9 900 F)</li>
+              <li>✓ Design Tracker (12 500 F)</li>
+              <li>✓ Installation Windows & Mac (2 postes)</li>
+            </ul>
+            <button class="btn btn-primary btn-block show-bundle-chariow" type="button" style="width:100%;padding:14px;">Choisir le Pack Design</button>
+            <a class="btn btn-ghost btn-block" href="TouchUnique-Market-Pack-Design.zip" download>Télécharger le ZIP (après achat)</a>
+          </div>
+          <div class="pack-column featured">
+            <span class="pack-col-tag">👑 LE PLUS CHOISI</span>
+            <span class="pack-col-tag">Ps + Pr</span>
+            <h3>Méga Bundle 8-en-1</h3>
+            <p class="pack-sub">Toutes nos 8 extensions Photoshop & Premiere Pro réunies dans un seul pack</p>
+            <p class="pack-value">Valeur des 8 outils : 111 800 F</p>
+            <p class="pack-price">49 900 FCFA</p>
+            <p class="pack-econ">🔥 Économie totale : 61 900 F (-55 %)</p>
+            <ul class="pack-list">
+              <li>✓ Pack Design Complet (4 outils Photoshop)</li>
+              <li>✓ Pack Vidéo Complet (4 outils Premiere Pro)</li>
+              <li>✓ Mises à jour à vie incluses sans abonnement</li>
+              <li>✓ Installation Windows & Mac (2 postes)</li>
+              <li>✓ Support prioritaire WhatsApp</li>
+            </ul>
+            <button class="btn btn-primary btn-block show-mega-bundle-chariow" type="button" style="width:100%;padding:15px;font-size:1rem;">⚡ Prendre le Méga Bundle</button>
+            <a class="btn btn-ghost btn-block" href="TouchUnique-Market-Mega-Bundle.zip" download>Télécharger le ZIP (après achat)</a>
+          </div>
+          <div class="pack-column">
+            <span class="pack-col-tag pr-tag">Pr • PREMIERE PRO</span>
+            <h3>Pack Vidéo</h3>
+            <p class="pack-sub">Les 4 extensions pour monter, titrer, étalonner et dynamiser vos vidéos</p>
+            <p class="pack-value">Valeur réelle : 59 600 F</p>
+            <p class="pack-price">29 900 FCFA</p>
+            <p class="pack-econ">Économie : 29 700 F (-50 %)</p>
+            <ul class="pack-list">
+              <li>✓ Montage Minute (9 900 F)</li>
+              <li>✓ Titre Minute (9 900 F)</li>
+              <li>✓ Étalonnage Minute (9 900 F)</li>
+              <li>✓ Effets Minute (9 900 F)</li>
+              <li>✓ Installation Windows & Mac (2 postes)</li>
+            </ul>
+            <button class="btn btn-primary btn-block show-bundle-video-chariow" type="button" style="width:100%;padding:14px;">Choisir le Pack Vidéo</button>
+            <a class="btn btn-ghost btn-block" href="TouchUnique-Market-Pack-Video.zip" download>Télécharger le ZIP (après achat)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMANDE / PAIEMENT -->
+    <section class="section" id="commande">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">COMMANDE & PAIEMENT</span>
+          <h2>Commander et recevoir votre code d'accès</h2>
+          <p>Remplissez la fiche de paiement, effectuez le dépôt, puis envoyez la capture sur WhatsApp avec le code généré. Après vérification, nous vous confirmons l'accès et vous transmettons le ZIP.</p>
+        </div>
+        <div class="payment-grid">
+          <form id="paymentForm" class="payment-form glass-card" novalidate>
+            <div class="field"><label for="payName">Nom complet</label><input id="payName" type="text" required placeholder="Votre nom"></div>
+            <div class="field"><label for="payPhone">WhatsApp</label><input id="payPhone" type="tel" required placeholder="+226 …"></div>
+            <div class="field"><label for="payEmail">E-mail</label><input id="payEmail" type="email" placeholder="vous@exemple.com"></div>
+            <div class="field full"><label for="payProduct">Produit / formation</label>
+              <select id="payProduct" required></select>
+            </div>
+            <div class="field"><label for="payMethod">Moyen de paiement</label>
+              <select id="payMethod" required>
+                <option value="">— Choisir —</option>
+                <option>Wave</option>
+                <option>Orange Money</option>
+                <option>Moov Money</option>
+                <option>MTN MoMo</option>
+                <option>Carte bancaire</option>
+              </select>
+            </div>
+            <div class="field"><label for="payAmount">Montant (FCFA)</label><input id="payAmount" type="text" placeholder="0" readonly></div>
+            <div class="field full"><label for="payTx">ID de transaction (optionnel)</label><input id="payTx" type="text" placeholder="Référence du dépôt"></div>
+            <div class="field full">
+              <button class="btn btn-primary btn-block" type="submit">Générer mon code de commande</button>
+            </div>
+          </form>
+
+          <div id="paymentResult" class="payment-result glass-card hidden">
+            <h3>Votre code de commande</h3>
+            <p class="payment-code" id="paymentCode">TU-XXXXXX</p>
+            <div class="payment-actions">
+              <button class="btn btn-ghost" type="button" id="paymentCopyBtn">Copier le code</button>
+              <a class="btn btn-primary" id="paymentWaBtn" href="#" target="_blank" rel="noopener">Envoyer la capture sur WhatsApp</a>
+            </div>
+            <p class="payment-notice">Envoyez la capture du dépôt sur WhatsApp avec ce code. Après vérification, nous vous confirmons l'accès et vous transmettons le ZIP.</p>
+            <p class="payment-alt">Vous pouvez aussi payer directement via Chariow en cliquant sur « Acheter » sur chaque produit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATIONS -->
+    <section class="section" id="formations">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">🎓 NOS FORMATIONS</span>
+          <h2>Catalogue complet de l'académie</h2>
+          <p>Formez-vous en création d'affiches Photoshop, montage vidéo Premiere Pro, motion design After Effects, ou profitez de notre initiation Photoshop 100 % gratuite.</p>
+        </div>
+        <div class="formations-grid" id="formationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">QUESTIONS FRÉQUENTES</span>
+          <h2>Tout ce qu'il faut savoir avant d'installer vos outils.</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CONTACT & SUPPORT</span>
+          <h2>Besoin d'aide ?</h2>
+          <p>Écrivez-nous directement sur WhatsApp pour toute question, installation ou suivi de commande.</p>
+        </div>
+        <div class="contact-card glass-card">
+          <p><b>WhatsApp :</b> <a href="https://wa.me/22655041530">+226 55 04 15 30</a></p>
+          <p><b>Lieu :</b> Ouagadougou, Burkina Faso</p>
+          <p><b>Paiement :</b> Wave, Orange Money, MTN MoMo, Moov Money, carte bancaire (Chariow)</p>
+          <a class="btn btn-primary" href="https://wa.me/22655041530?text=Bonjour%20Touch%20Unique,%20j%27ai%20une%20question">💬 Contacter le support WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="brand-mark" aria-hidden="true"><img src="logo.png" alt=""></span><span class="brand-text"><b>TOUCH UNIQUE</b><small>MARKET</small></span></div>
+          <p>Extensions d'automatisation Adobe Photoshop & Premiere Pro et formations pratiques pour les créateurs visuels francophones.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <a href="#produits">Nos 8 Outils</a>
+          <a href="#packs">Packs Promos</a>
+          <a href="#formations">Formations</a>
+          <a href="#faq">Questions Fréquentes</a>
+        </div>
+        <div>
+          <h4>Contact & Support</h4>
+          <p>📍 Ouagadougou, Burkina Faso</p>
+          <p>💬 WhatsApp : +226 55 04 15 30</p>
+          <p>© 2026 Touch Unique Market. Tous droits réservés.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product detail modal -->
+  <div class="modal" id="productDetailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pdTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProductDetailModal" aria-label="Fermer">×</button>
+      <h2 id="pdTitle"></h2>
+      <p id="pdSoftware" class="pack-col-tag"></p>
+      <p id="pdPrice" class="product-price"></p>
+      <p id="pdDesc"></p>
+      <ul id="pdBullets"></ul>
+      <div class="modal-actions">
+        <a id="pdExtLink" class="btn btn-ghost" href="#" download>Télécharger le ZIP (après achat)</a>
+        <button id="pdBuyBtn" class="btn btn-primary" type="button">⚡ Acheter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formation detail modal -->
+  <div class="modal" id="formationDetailModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="closeFormationDetailModal" aria-label="Fermer">×</button>
+      <div id="formationModalLoader" class="loader">Chargement…</div>
+      <iframe id="formationModalIframe" src="about:blank" loading="lazy" title="Formation"></iframe>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="payment-config.js"></script>
+  <script src="site.js"></script>
+  <script>
+    // Render formations & FAQ from data
+    (function () {
+      var D = window.TU_MARKET_DATA || {};
+      var grid = document.getElementById('formationsGrid');
+      if (grid) {
+        (D.formations || []).forEach(function (f) {
+          var card = document.createElement('article');
+          card.className = 'formation-card glass-card';
+          var badge = f.badge ? '<span class="formation-badge">' + f.badge + '</span>' : '';
+          var bullets = (f.bullets || []).map(function (b) { return '<li>' + b + '</li>'; }).join('');
+          var btns = '';
+          if (f.price === 0) {
+            btns = '<a class="btn btn-ghost btn-block" href="https://wa.me/22655041530?text=' + encodeURIComponent('Bonjour Touch Unique, je souhaite accéder à l’initiation gratuite') + '">Débloquer mes 3 cours gratuits →</a>';
+          } else {
+            btns = '<button class="btn btn-primary btn-block formation-order-btn" data-formation-key="' + f.key + '" type="button">Ajouter à ma commande — ' + f.priceText + '</button>' +
+              '<a class="btn btn-ghost btn-block" href="https://wa.me/22655041530?text=' + encodeURIComponent(f.whatsappText || ('Bonjour Touch Unique, je souhaite m’inscrire à ' + f.name)) + '">S’inscrire — ' + f.priceText + '</a>';
+          }
+          card.innerHTML = badge +
+            '<h3>' + f.name + '</h3>' +
+            '<p class="formation-price">' + f.priceText + '</p>' +
+            '<p>' + f.desc + '</p>' +
+            '<ul class="formation-bullets">' + bullets + '</ul>' +
+            '<div class="formation-actions">' + btns + '</div>';
+          grid.appendChild(card);
+        });
+      }
+      var faq = document.getElementById('faqList');
+      if (faq) {
+        (D.faq || []).forEach(function (f) {
+          var item = document.createElement('div');
+          item.className = 'faq-item glass-card';
+          item.innerHTML = '<button class="faq-q" type="button">' + f.q + '<span class="faq-icon">+</span></button><div class="faq-a"><p>' + f.a + '</p></div>';
+          faq.appendChild(item);
+        });
+      }
+      // Re-bind formation order buttons (site.js binds on load, but cards are injected after; bind now)
+      document.querySelectorAll('.formation-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var key = btn.getAttribute('data-formation-key');
+          var D2 = window.TU_MARKET_DATA || {};
+          var f = (D2.formations || []).filter(function (x) { return x.key === key; })[0];
+          if (!f) return;
+          var payProduct = document.getElementById('payProduct');
+          if (payProduct) {
+            var val = 'formation:' + key;
+            for (var i = 0; i < payProduct.options.length; i++) {
+              if (payProduct.options[i].value === val) { payProduct.selectedIndex = i; break; }
+            }
+          }
+          var payAmount = document.getElementById('payAmount');
+          if (payAmount && f.price) payAmount.value = f.price;
+          var section = document.getElementById('commande');
+          if (section) window.scrollTo({ top: section.offsetTop - 85, behavior: 'smooth' });
+        });
+      });
+      // Re-bind FAQ accordions for injected items
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        var q = item.querySelector('.faq-q');
+        var a = item.querySelector('.faq-a');
+        if (!q || !a) return;
+        a.style.display = 'none';
+        q.addEventListener('click', function () {
+          var open = item.classList.toggle('open');
+          a.style.display = open ? 'block' : 'none';
+          q.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
