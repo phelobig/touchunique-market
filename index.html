@@ -23,8 +23,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <a href="#produits">Nos 8 Outils</a>
         <a href="#packs">Packs & Tarifs</a>
-        
-        <a href="#formations">Formations</a>
+                <a href="#formations">Formations</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -125,7 +124,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="affiche-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="affiche-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -140,7 +139,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="flyer-studio.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="flyer-studio.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -155,7 +154,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="retouche-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="retouche-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -170,7 +169,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="design-tracker.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="design-tracker.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -185,7 +184,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="montage-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="montage-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -200,7 +199,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="titre-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="titre-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -215,7 +214,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="etalonnage-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="etalonnage-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -230,7 +229,7 @@
             </div>
             <div class="product-footer">
               <button type="button" class="btn-link open-product-detail">▶ Voir les détails</button>
-              <a class="btn-buy" href="effets-minute.zip" download style="text-decoration:none;display:inline-block;">&#11015; Télécharger</a>
+              <a class="btn-download" href="effets-minute.zip" download>&#11015; Télécharger</a>
               </div>
             </div>
           </article>
@@ -303,7 +302,6 @@
       </div>
     </section>
 
-    <!-- COMMANDE / PAIEMENT -->
     
 
     
@@ -311,9 +309,9 @@
     <section class="section" id="telechargements">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">TÉLÉCHARGEMENTS GRATUITS</span>
+          <span class="eyebrow">TÉLÉCHARGEMENTS</span>
           <h2>Téléchargez vos outils et formations</h2>
-          <p>Tous les outils et formations sont disponibles en téléchargement direct. Cliquez sur le bouton pour télécharger le fichier ZIP.</p>
+          <p>Tous les outils sont disponibles en téléchargement direct. Cliquez sur le bouton pour télécharger le fichier ZIP.</p>
         </div>
         <div class="downloads-grid">
           <a class="download-card glass-card" href="affiche-minute.zip" download>
@@ -482,7 +480,7 @@
           if (f.price === 0) {
             btns = '<a class="btn btn-ghost btn-block" href="https://wa.me/22655041530?text=' + encodeURIComponent('Bonjour Touch Unique, je souhaite accéder à l’initiation gratuite') + '">Débloquer mes 3 cours gratuits →</a>';
           } else {
-            btns = '<button class="btn btn-primary btn-block formation-order-btn" data-formation-key="' + f.key + '" type="button">Ajouter à ma commande — ' + f.priceText + '</button>' +
+            btns = '' +
               '<a class="btn btn-ghost btn-block" href="https://wa.me/22655041530?text=' + encodeURIComponent(f.whatsappText || ('Bonjour Touch Unique, je souhaite m’inscrire à ' + f.name)) + '">S’inscrire — ' + f.priceText + '</a>';
           }
           card.innerHTML = badge +
@@ -504,24 +502,7 @@
         });
       }
       // Re-bind formation order buttons (site.js binds on load, but cards are injected after; bind now)
-      document.querySelectorAll('.formation-order-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          var key = btn.getAttribute('data-formation-key');
-          var D2 = window.TU_MARKET_DATA || {};
-          var f = (D2.formations || []).filter(function (x) { return x.key === key; })[0];
-          if (!f) return;
-          var payProduct = document.getElementById('payProduct');
-          if (payProduct) {
-            var val = 'formation:' + key;
-            for (var i = 0; i < payProduct.options.length; i++) {
-              if (payProduct.options[i].value === val) { payProduct.selectedIndex = i; break; }
-            }
-          }
-          var payAmount = document.getElementById('payAmount');
-          if (payAmount && f.price) payAmount.value = f.price;
-          var section = document.getElementById('commande');
-          if (section) window.scrollTo({ top: section.offsetTop - 85, behavior: 'smooth' });
+      
         });
       });
       // Re-bind FAQ accordions for injected items
