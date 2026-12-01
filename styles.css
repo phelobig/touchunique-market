@@ -1192,3 +1192,11 @@ button { cursor: pointer; }
   .main-nav { display: none; }
   .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 78px; left: 0; right: 0; background: var(--panel); padding: 16px; border-bottom: 1px solid var(--line); }
 }
+
+
+.download-card { display: flex; align-items: center; gap: 12px; padding: 16px; text-decoration: none; color: var(--text); transition: transform .25s var(--ease), border-color .25s; }
+.download-card:hover { transform: translateY(-3px); border-color: var(--red); }
+.download-icon { font-size: 1.4rem; color: var(--red); }
+.download-name { flex: 1; font-weight: 700; text-transform: capitalize; }
+.download-action { color: var(--blue-light); font-weight: 700; font-size: .85rem; }
+.downloads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
